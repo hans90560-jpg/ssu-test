@@ -1,0 +1,169 @@
+<!DOCTYPE html> <html lang="ko"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>웹 포트폴리오 | 예비 엔지니어</title> <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+
+    <style> 
+        /* --- CSS 영역 시작: 웹페이지의 디자인(색상, 배치, 폰트)을 담당합니다. --- */
+
+        /* 웹페이지 전체(body)에 대한 기본 디자인을 설정합니다. */
+        body {
+            font-family: 'Nanum Gothic', sans-serif; /* 전체 폰트를 나눔고딕으로 설정합니다. */
+            margin: 0; /* 브라우저 기본 여백을 없애서 화면에 꽉 차게 만듭니다. */
+            padding: 0; /* 내부 여백도 초기화합니다. */
+            background-color: #f4f6f9; /* 배경색을 아주 옅은 회색으로 설정해 눈의 피로를 줄입니다. */
+            color: #333; /* 기본 글자색을 짙은 회색으로 설정하여 가독성을 높입니다. */
+            line-height: 1.6; /* 줄 간격을 1.6배로 설정해 글을 읽기 편하게 합니다. */
+        }
+
+        /* 상단 헤더(제목이 들어가는 부분)의 디자인입니다. */
+        header {
+            background-color: #00008B; /* 주컬러 1: 다크블루(Dark Blue)를 배경색으로 사용합니다. */
+            color: white; /* 글자색은 흰색으로 하여 눈에 띄게 합니다. */
+            text-align: center; /* 텍스트를 가운데 정렬합니다. */
+            padding: 40px 20px; /* 위아래 40px, 좌우 20px의 안쪽 여백을 줍니다. */
+        }
+
+        /* 헤더 안에 있는 메인 제목(h1)의 여백을 조절합니다. */
+        header h1 {
+            margin: 0; /* 제목의 기본 외부 여백을 없앱니다. */
+            font-size: 28px; /* 글자 크기를 28px로 설정합니다. */
+        }
+
+        /* 헤더 안에 있는 소제목(p)의 디자인입니다. */
+        header p {
+            margin: 10px 0 0 0; /* 위쪽으로 10px 여백을 주고 나머지는 없앱니다. */
+            color: #b3c6ff; /* 흰색보다 약간 어두운 파란빛으로 보조 설명을 꾸밉니다. */
+        }
+
+        /* 본문 내용이 들어갈 메인 컨테이너 영역입니다. */
+        .container {
+            max-width: 800px; /* 웹페이지의 최대 너비를 800px로 제한해 너무 넓어지는 것을 막습니다. */
+            margin: 30px auto; /* 위아래 30px 여백을 주고, auto를 통해 가운데 정렬합니다. */
+            background: white; /* 배경색을 흰색으로 설정합니다. */
+            padding: 30px; /* 안쪽 여백을 30px 줍니다. */
+            border-radius: 8px; /* 테두리 모서리를 8px만큼 둥글게 깎습니다. */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 상자에 옅은 그림자를 줘서 입체감을 만듭니다. */
+        }
+
+        /* 각 섹션의 제목(h2) 디자인입니다. */
+        h2 {
+            color: #4169E1; /* 주컬러 2: 로열블루(Royal Blue)를 제목 색상으로 사용합니다. */
+            border-bottom: 2px solid #4169E1; /* 제목 아래에 로열블루 색상의 실선을 긋습니다. */
+            padding-bottom: 10px; /* 선과 글자 사이에 10px 여백을 둡니다. */
+            margin-top: 30px; /* 위쪽 섹션과의 간격을 30px 벌립니다. */
+        }
+
+        /* 프로젝트나 경험을 나열하는 리스트(ul) 디자인입니다. */
+        ul {
+            list-style-type: none; /* 리스트 앞에 붙는 기본 점 모양을 없앱니다. */
+            padding: 0; /* 리스트의 기본 안쪽 여백을 없앱니다. */
+        }
+
+        /* 리스트 안의 각 항목(li) 디자인입니다. */
+        li {
+            background: #f9faff; /* 항목별 배경색을 아주 옅은 파란색으로 지정합니다. */
+            margin-bottom: 15px; /* 각 항목 사이에 15px 간격을 둡니다. */
+            padding: 15px; /* 항목 내부의 여백을 15px 줍니다. */
+            border-left: 5px solid #00008B; /* 항목 왼쪽에 다크블루 색상의 굵은 선을 그어 포인트를 줍니다. */
+            border-radius: 4px; /* 항목의 모서리를 살짝 둥글게 합니다. */
+        }
+
+        /* 강조하고 싶은 텍스트(strong)의 색상입니다. */
+        strong {
+            color: #00008B; /* 굵은 글씨는 다크블루로 한 번 더 강조합니다. */
+        }
+
+        /* 동적 기능을 작동시킬 버튼 디자인입니다. */
+        .btn {
+            display: inline-block; /* 버튼을 글자처럼 취급하되 크기를 지정할 수 있게 합니다. */
+            background-color: #4169E1; /* 배경을 로열블루로 설정합니다. */
+            color: white; /* 글자는 흰색으로 합니다. */
+            padding: 10px 20px; /* 위아래 10px, 좌우 20px 여백을 주어 버튼 크기를 만듭니다. */
+            border: none; /* 기본 테두리를 없앱니다. */
+            border-radius: 5px; /* 모서리를 둥글게 만듭니다. */
+            cursor: pointer; /* 마우스를 올렸을 때 클릭할 수 있다는 손가락 모양으로 바꿉니다. */
+            font-size: 16px; /* 버튼 글자 크기를 설정합니다. */
+            margin-top: 20px; /* 버튼 위쪽에 20px 여백을 줍니다. */
+        }
+
+        /* 마우스를 버튼 위에 올렸을 때(hover)의 디자인 변화입니다. */
+        .btn:hover {
+            background-color: #00008B; /* 색상이 로열블루에서 다크블루로 어두워지게 시각적 피드백을 줍니다. */
+        }
+
+        /* 숨겨둘 텍스트 영역을 위한 클래스입니다. 자바스크립트로 제어합니다. */
+        .hidden-text {
+            display: none; /* 기본적으로 화면에 보이지 않도록 설정합니다. */
+            margin-top: 15px; /* 보일 때 위쪽 여백을 15px 줍니다. */
+            padding: 15px; /* 안쪽 여백을 15px 줍니다. */
+            background-color: #e6edff; /* 배경색을 눈에 띄는 옅은 파란색으로 줍니다. */
+            border-radius: 4px; /* 모서리를 둥글게 합니다. */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>이름 기입 | 숭실대학교 화학공학과</h1>
+        <p>데이터 기반의 논리적 문제 해결 능력을 갖춘 예비 엔지니어</p>
+    </header>
+
+    <div class="container">
+        <h2>🎓 About Me</h2>
+        <p>안녕하세요. 화학공학과 4학년에 재학 중이며, 논리적이고 객관적인 데이터 분석을 기반으로 공정 최적화 및 소재 개발에 기여하고자 하는 예비 엔지니어입니다.</p>
+        <p><strong>목표:</strong> 2026학년도 목표 학점 4.1 달성 및 직무 전문성 확보 (산업안전기사, SQLD 취득 준비 중)</p>
+
+        <h2>🔬 주요 프로젝트 및 연구 경험</h2>
+        <ul>
+            <li>
+                <strong>2026 캡스톤 디자인 (진행 중)</strong><br>
+                pH 감응성 하이드로젤(PAA-Chitosan)을 활용한 스마트 반응층 연구 및 개발. 데이터 수치화 및 조건 변인 통제를 통한 최적화 진행.
+            </li>
+            <li>
+                <strong>WISET 연구 과제 수행 (2026.04 ~ 2026.10)</strong><br>
+                대학원생 연계 연구팀 소속으로 프로젝트 참여. 실험 데이터 분석 및 논리적 결과 도출 역량 강화.
+            </li>
+            <li>
+                <strong>반도체 소자 시뮬레이션 (TCAD)</strong><br>
+                Sentaurus Workbench를 활용한 P-type MOSFET 파라미터(Gate Workfunction, Spacer thickness 등) 조절 및 Vth 최적화 시뮬레이션 수행.
+            </li>
+        </ul>
+
+        <h2>💡 전문 기술 및 역량</h2>
+        <ul>
+            <li><strong>전공 지식:</strong> 화학공학 심화 과정, 유체역학 및 열역학 기반 공정 이해도</li>
+            <li><strong>소프트웨어:</strong> TCAD (Sentaurus), SQL (데이터베이스 쿼리 및 데이터 추출 가능)</li>
+            <li><strong>기타 역량:</strong> 객관적 지표에 근거한 T형(사고형) 문제 해결 방식, 산업 안전 규정 이해(산업안전기사 준비)</li>
+        </ul>
+
+        <button class="btn" id="moreBtn">나의 다짐 보기</button>
+
+        <div class="hidden-text" id="moreText">
+            "엔지니어링의 본질은 감정이 아닌 정확한 수치와 논리에 있다고 믿습니다. 어떠한 변수 앞에서도 냉정하게 원인을 분석하고, 최적의 효율을 내는 솔루션을 도출하는 엔지니어가 되겠습니다."
+        </div>
+
+    </div>
+
+    <script>
+        // HTML 문서에서 id가 'moreBtn'인 버튼 요소를 찾아서 btnElement라는 변수에 저장합니다.
+        const btnElement = document.getElementById('moreBtn');
+        
+        // HTML 문서에서 id가 'moreText'인 숨겨진 텍스트 영역을 찾아 textElement 변수에 저장합니다.
+        const textElement = document.getElementById('moreText');
+
+        // 버튼 요소에 'click'(클릭) 이벤트가 발생했을 때 실행할 함수를 연결합니다.
+        btnElement.addEventListener('click', function() {
+            
+            // 현재 숨겨진 텍스트 영역의 상태(display 속성)가 'none'(숨김)이거나 비어있는지 확인합니다.
+            if (textElement.style.display === 'none' || textElement.style.display === '') {
+                // 숨겨져 있다면 화면에 보이도록 'block'으로 변경합니다.
+                textElement.style.display = 'block';
+                // 버튼의 글자를 변경하여 다음 동작을 안내합니다.
+                btnElement.textContent = '다짐 숨기기';
+            } else {
+                // 이미 화면에 보이고 있다면 다시 숨기기 위해 'none'으로 변경합니다.
+                textElement.style.display = 'none';
+                // 버튼 글자를 원래대로 돌려놓습니다.
+                btnElement.textContent = '나의 다짐 보기';
+            }
+        });
+    </script>
+</body>
+</html>
